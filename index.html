@@ -56,6 +56,8 @@ h1,h2,h3{font-family:var(--mincho);font-weight:700;color:var(--ink);margin:0;let
 .grp--wide{grid-column:span 2}
 .grp .items{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
 .grp:not(.grp--full) .items{grid-template-columns:minmax(0,260px)}
+.grp:not(.grp--full) h2{row-gap:0}
+.grp:not(.grp--full) h2 small{flex-basis:100%;line-height:1.4}
 .grp h2{font-size:1.08rem;display:flex;align-items:center;gap:.6em;margin-bottom:8px;flex-wrap:wrap}
 .grp h2 .chip::before{width:14px;height:14px}
 .grp h2 small{font-family:var(--gothic);font-weight:400;font-size:.82rem;color:var(--sub);letter-spacing:.02em}
