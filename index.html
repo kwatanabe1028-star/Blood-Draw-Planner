@@ -50,19 +50,20 @@ h1,h2,h3{font-family:var(--mincho);font-weight:700;color:var(--ink);margin:0;let
 .btn:hover{border-color:var(--green)}
 .btn:focus-visible,.item:focus-visible,.seg button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .count{color:var(--sub);font-size:.9rem;margin-left:auto}
-.grp{margin-top:22px}
-.grp h2{font-size:1.15rem;display:flex;align-items:baseline;gap:.6em}
+.grps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 14px}
+.grp{margin-top:20px}
+.grp--full{grid-column:1/-1}
+.grp--wide{grid-column:span 2}
+.grp .items{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+.grp h2{font-size:1.08rem;display:flex;align-items:center;gap:.6em;margin-bottom:8px;flex-wrap:wrap}
+.grp h2 .chip::before{width:14px;height:14px}
 .grp h2 small{font-family:var(--gothic);font-weight:400;font-size:.82rem;color:var(--sub);letter-spacing:.02em}
-.grp h3{font-size:.95rem;color:var(--green);margin:14px 0 8px;font-family:var(--gothic);font-weight:700}
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
 .item{position:relative;font:inherit;font-size:.95rem;font-weight:500;line-height:1.35;min-height:52px;padding:8px 10px 8px 12px;border-radius:var(--r-sm);
   border:1px solid var(--line);background:var(--white);color:var(--text);cursor:pointer;text-align:left;display:flex;align-items:center;gap:8px;transition:background .15s,border-color .15s}
 .item:hover{border-color:var(--green-lt)}
 .item[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:700}
 :root[data-theme=dark] .item[aria-pressed=true]{background:var(--on);border-color:var(--on);color:var(--on-text)}
-.dot{flex:none;width:12px;height:12px;border-radius:50%;border:1.5px solid rgb(255 255 255 / 75%);display:none}
-.item[aria-pressed=true] .dot{display:inline-block}
-.item--wide{grid-column:span 2}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:10px}
 .seg button{font:inherit;font-size:.9rem;padding:8px 16px;min-height:44px;border:0;background:var(--white);color:var(--text);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--green);color:#fff;font-weight:700}
@@ -161,14 +162,14 @@ h1,h2,h3{font-family:var(--mincho);font-weight:700;color:var(--ink);margin:0;let
 {
 /* ── 管（当院の検査部資料。統合設計書 #22・#25・#33） ── */
 const TUBES = {
-  bc:    {name:"血液培養", unit:"ボトル", color:"#5A7D6A", kind:"bottle", n:4, vol:[32,40], min:32, cap:"1本8〜10mL×4本（2セット）"},
+  bc:    {name:"血液培養", unit:"ボトル", color:"#B8C2BE", kind:"bottle", n:4, vol:[32,40], min:32, cap:"1本8〜10mL×4本（2セット）"},
   coag:  {name:"凝固", color:"#222222", vol:2, min:2, minText:"線まで"},
   cbc:   {name:"血算", color:"#7E57A6", vol:2, min:1},
   abo:   {name:"血液型", color:"#E68AAE", vol:3, min:1.5},
   glu:   {name:"血糖・HbA1c", color:"#9A9A9A", vol:2, min:1},
   chem:  {name:"生化学", color:"#E68AAE", vol:7, min:3},
   bnp:   {name:"BNP", color:"#2F6DB5", vol:2, min:1},
-  b1:    {name:"ビタミンB1用", color:"#C9B458", vol:null, min:null},
+  b1:    {name:"ビタミンB1用", color:"#E2DED3", vol:null, min:null},
   cross: {name:"クロス", color:"#E68AAE", vol:5, min:3},
   gas:   {name:"血液ガス", unit:"シリンジ", color:"#9FB3AE", kind:"syringe", vol:null, min:null}
 };
@@ -177,20 +178,21 @@ const SPITZ = ["coag","cbc","abo","glu","chem","bnp","b1","cross"];
 
 /* ── 項目（A4 の地図と同じ項目。表記も地図にそろえる） ── */
 const G = [
-  {id:"routine", title:"ルーチン採血", note:"ベース。血液ガスは血糖を含む", sub:[
-    {items:[["AST","chem"],["ALT","chem"],["LDH","chem"],["CK","chem"],["Bil","chem"],["ALP","chem"],["γ-GTP","chem"],["BUN","chem"],["Cre","chem"],
-            ["CRP","chem"],["Alb","chem"],["TP","chem"],["Na","chem"],["K","chem"],["Cl","chem"],["WBC","cbc"],["PLT","cbc"],["Hb・Ht","cbc"],["血液ガス","gas",1]]}]},
-  {id:"add", title:"鑑別に合わせて追加", note:"", sub:[
-    {h:"心臓・膵", items:[["トロポニン","chem"],["CK-MB","chem"],["BNP","bnp"],["AMY","chem"]]},
-    {h:"電解質・代謝", items:[["Ca","chem"],["P","chem"],["Mg","chem"],["UA","chem"],["血糖","glu"],["HbA1c","glu"],["アンモニア","cbc"]]},
-    {h:"内分泌・栄養", items:[["TSH・FT4","chem"],["TG・Chol","chem"],["ChE","chem"],["鉄動態","chem"],["ビタミンB12","chem"],["葉酸","chem"],["ビタミンB1","b1"]]},
-    {h:"血液・凝固", items:[["Ret","cbc"],["PT","coag"],["APTT","coag"],["Fib","coag"],["Dダイマー","coag"]]},
-    {h:"輸血・感染", items:[["血液型・不規則抗体","abo",1],["クロス","cross"],["血液培養（2セット）","bc",1]]}
-  ]}
+  {tube:"chem",  sub:"ピンク・7mL", full:1, items:["AST","ALT","LDH","CK","Bil","ALP","γ-GTP","BUN","Cre","CRP","Alb","TP","Na","K","Cl",
+                                              "トロポニン","CK-MB","AMY","Ca","P","Mg","UA","TSH・FT4","TG・Chol","ChE","鉄動態","ビタミンB12","葉酸"]},
+  {tube:"cbc",   sub:"紫・2mL", full:1, items:["WBC","PLT","Hb・Ht","Ret","アンモニア"]},
+  {tube:"coag",  sub:"黒・2mL（線まで）", full:1, items:["PT","APTT","Fib","Dダイマー"]},
+  {tube:"glu",   sub:"灰・2mL", full:1, items:["血糖","HbA1c"]},
+  {tube:"gas",   sub:"シリンジ", wide:1, items:["血液ガス"]},
+  {tube:"bnp",   sub:"青・2mL", items:["BNP"]},
+  {tube:"abo",   sub:"ピンク・3mL", items:["血液型・不規則抗体"]},
+  {tube:"cross", sub:"ピンク・5mL", items:["クロス"]},
+  {tube:"b1",    sub:"専用スピッツ", items:["ビタミンB1"]},
+  {tube:"bc",    sub:"ボトル 8〜10mL×4本", wide:1, items:["血液培養（2セット）"]}
 ];
+const ROUTINE = ["AST","ALT","LDH","CK","Bil","ALP","γ-GTP","BUN","Cre","CRP","Alb","TP","Na","K","Cl","WBC","PLT","Hb・Ht","血液ガス"];
 const ITEMS = {};
-G.forEach(g => g.sub.forEach(s => s.items.forEach(([label,tube,wide]) => { ITEMS[label] = {label, tube, wide:!!wide, routine:g.id==="routine"}; })));
-const ROUTINE = Object.values(ITEMS).filter(i => i.routine).map(i => i.label);
+G.forEach(g => g.items.forEach(label => { ITEMS[label] = {label, tube:g.tube, routine:ROUTINE.includes(label)}; }));
 const UNCONFIRMED = ["CK-MB","葉酸"];   // 管は生化学とした。院内では未確認（設計書 #41）
 
 /* ── 計算（画面に依存しない） ── */
@@ -212,11 +214,18 @@ function compute(selected, gasMode){
   const firstItems = sel.filter(l => { const t = ITEMS[l].tube; return t !== "cross" && !(t === "gas" && arterial); });
   const punc = [];
   if (firstItems.length) punc.push({k:"1回目", v:"ルートを取るときに一緒に採る", items:firstItems.map(l => l === "血液培養（2セット）" ? "血液培養の1セット目" : l)});
-  if (has("bc")) punc.push({k:"血液培養", v:"2セット目", note:"抗菌薬は2セット目を採ってから"});
-  if (has("cross")) punc.push({k:"クロス", v:"血液型と別のときに採る。血液型の2回目を兼ねる", note:"手術・輸血が見えてきたら。2本目のルートを取るかもこのときに決める"});
-  if (has("abo") && !has("cross")) punc.push({k:"血液型の2回目", v:"別のときにもう一度採る", note:"輸血・手術が見えてきたら、クロスで兼ねる"});
+  const second = has("cross") ? "クロス" : (has("abo") ? "血液型の2回目" : null);
+  let flex = 0;   // 血液培養の2セット目と一緒に採れば増えない。別のときに採れば1回増える
+  if (has("bc") && second) {
+    flex = 1;
+    punc.push({k:"血液培養", v:`2セット目。このときに${second}も採る`, note:`${second}を別のときに採るなら、もう1回。抗菌薬は2セット目を採ってから`});
+  } else {
+    if (has("bc")) punc.push({k:"血液培養", v:"2セット目", note:"抗菌薬は2セット目を採ってから"});
+    if (has("cross")) punc.push({k:"クロス", v:"血液型と別のときに採る。血液型の2回目を兼ねる", note:"手術・輸血が見えてきたら。2本目のルートを取るかもこのときに決める"});
+    else if (has("abo")) punc.push({k:"血液型の2回目", v:"別のときにもう一度採る", note:"輸血・手術が見えてきたら、クロスで兼ねる"});
+  }
   if (arterial) punc.push({k:"動脈ガス", v:firstItems.length ? "動脈を別に刺す" : "動脈を刺す", note:"A ラインから採れるなら刺さなくてよい"});
-  const puncN = punc.length;
+  const puncLo = punc.length, puncHi = punc.length + flex, puncN = puncHi;
 
   /* 再利用：すでに採る管で代わりに測れるもの（やむを得ないとき） */
   const subs = [], removed = [];
@@ -253,22 +262,22 @@ function compute(selected, gasMode){
 
   const drawOrder = ["bc","coag","cbc","abo","glu","chem"].filter(has);
   const otherOrder = ["bnp","b1"].filter(has);
-  return {sel, byTube, tubes, spitz, vol, min, volLo, volHi, minAll, noVol, punc, puncN, subs, removed, altN, altVol, reuse, notes, drawOrder, otherOrder};
+  return {sel, byTube, tubes, spitz, vol, min, volLo, volHi, minAll, noVol, punc, puncN, puncLo, puncHi, second, subs, removed, altN, altVol, reuse, notes, drawOrder, otherOrder};
 }
 window.__compute = compute; window.__ITEMS = ITEMS;
 
 /* ── 画面 ── */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chip = t => `<span class="chip" style="--c:${TUBES[t].color}">${esc(TUBES[t].name)}</span>`;
 let selected = new Set(), gasMode = "v";
 try { const s = JSON.parse(localStorage.getItem("spitz-planner") || "{}"); if (Array.isArray(s.sel)) selected = new Set(s.sel.filter(l => ITEMS[l])); if (s.gas === "a") gasMode = "a"; } catch(e) {}
 const save = () => { try { localStorage.setItem("spitz-planner", JSON.stringify({sel:[...selected], gas:gasMode})); } catch(e) {} };
 
-$("groups").innerHTML = G.map(g => `<div class="grp"><h2>${esc(g.title)}${g.note ? `<small>${esc(g.note)}</small>` : ""}</h2>` +
-  g.sub.map(s => (s.h ? `<h3>${esc(s.h)}</h3>` : `<div style="height:10px"></div>`) + `<div class="items">` +
-    s.items.map(([l,t,w]) => `<button type="button" class="item${w ? " item--wide" : ""}" data-l="${esc(l)}" aria-pressed="false"><span class="dot" style="background:${TUBES[t].color}"></span><span>${esc(l)}</span></button>`).join("") +
-    `</div>` + (s.items.some(i => i[1] === "gas") ? `<div class="gasopt" id="gasopt">血液ガスは<div class="seg" role="group" aria-label="血液ガスの採り方"><button type="button" data-g="v">静脈（ルートから）</button><button type="button" data-g="a">動脈</button></div></div>` : "")
-  ).join("") + `</div>`).join("");
+$("groups").innerHTML = `<div class="grps">` + G.map(g => `<div class="grp${g.full ? " grp--full" : g.wide ? " grp--wide" : ""}"><h2>${chip(g.tube)}<small>${esc(g.sub)}</small></h2><div class="items">` +
+  g.items.map(l => `<button type="button" class="item" data-l="${esc(l)}" aria-pressed="false">${esc(l)}</button>`).join("") + `</div>` +
+  (g.tube === "gas" ? `<div class="gasopt" id="gasopt">血液ガスは<div class="seg" role="group" aria-label="血液ガスの採り方"><button type="button" data-g="v">静脈（ルートから）</button><button type="button" data-g="a">動脈</button></div></div>` : "") +
+  `</div>`).join("") + `</div>`;
 
 const tubeSvg = t => {
   const c = TUBES[t].color;
@@ -277,7 +286,6 @@ const tubeSvg = t => {
   const v = TUBES[t].vol, h = v ? Math.max(10, Math.round(v / 7 * 60)) : 26;
   return `<svg viewBox="0 0 44 96" aria-hidden="true"><rect x="9" y="4" width="26" height="16" rx="3" fill="${c}" stroke="rgb(0 0 0 / 18%)"/><path d="M12 20h20v62a10 10 0 0 1-20 0z" fill="var(--white)" stroke="var(--sub)" stroke-width="1.5"/><path d="M13.5 ${90 - h}h17v${h - 8}a8.5 8.5 0 0 1-17 0z" fill="var(--blood)" opacity=".85"/></svg>`;
 };
-const chip = t => `<span class="chip" style="--c:${TUBES[t].color}">${esc(TUBES[t].name)}</span>`;
 const fmt = n => String(Math.round(n * 10) / 10);
 
 function render(){
@@ -290,11 +298,12 @@ function render(){
   const volText = range ? `${fmt(r.volLo)}〜${fmt(r.volHi)}` : fmt(r.volLo);
   $("nTube").textContent = r.spitz.length; $("mTube").textContent = r.spitz.length;
   $("nVol").textContent = volText; $("nVol").classList.toggle("range", range); $("mVol").textContent = volText;
-  $("nPunc").textContent = r.puncN; $("mPunc").textContent = r.puncN;
+  const pRange = r.puncLo !== r.puncHi, pText = pRange ? `${r.puncLo}〜${r.puncHi}` : String(r.puncLo);
+  $("nPunc").textContent = pText; $("nPunc").classList.toggle("range", pRange); $("mPunc").textContent = pText;
   const extra = [r.byTube.bc ? "＋血培ボトル4本" : "", r.byTube.gas ? "＋ガスのシリンジ" : ""].filter(Boolean).join(" ");
   $("nTubeSub").textContent = extra || " ";
   $("nVolSub").textContent = r.sel.length ? `最低量なら ${fmt(r.minAll)}mL` : " ";
-  $("nPuncSub").textContent = r.puncN > 1 ? `うち別の穿刺 ${r.puncN - (r.punc[0].k === "1回目" ? 1 : 0)}回` : " ";
+  $("nPuncSub").textContent = pRange ? `${r.second}を別に採ると${r.puncHi}回` : r.puncLo > 1 ? `うち別の穿刺 ${r.puncLo - (r.punc[0].k === "1回目" ? 1 : 0)}回` : "\u00a0";
   $("empty").hidden = r.sel.length > 0; $("tray").hidden = r.sel.length === 0;
   $("tray").innerHTML = r.tubes.map(t => {
     const T = TUBES[t];
