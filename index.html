@@ -55,6 +55,7 @@ h1,h2,h3{font-family:var(--mincho);font-weight:700;color:var(--ink);margin:0;let
 .grp--full{grid-column:1/-1}
 .grp--wide{grid-column:span 2}
 .grp .items{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+.grp:not(.grp--full) .items{grid-template-columns:minmax(0,260px)}
 .grp h2{font-size:1.08rem;display:flex;align-items:center;gap:.6em;margin-bottom:8px;flex-wrap:wrap}
 .grp h2 .chip::before{width:14px;height:14px}
 .grp h2 small{font-family:var(--gothic);font-weight:400;font-size:.82rem;color:var(--sub);letter-spacing:.02em}
@@ -78,6 +79,7 @@ h1,h2,h3{font-family:var(--mincho);font-weight:700;color:var(--ink);margin:0;let
 .num small{display:block;font-size:.76rem;color:var(--faint);line-height:1.4}
 .empty{color:var(--sub);font-size:.92rem;margin:14px 0 0}
 .tray{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:flex-end;margin-top:16px;padding:12px 8px 8px;border-radius:var(--r-sm);background:var(--paper2)}
+.tray[hidden]{display:none}
 .tube{flex:0 0 auto;width:74px;text-align:center;font-size:.78rem;line-height:1.35;color:var(--text)}
 .tube svg{display:block;margin:0 auto 4px;width:44px;height:96px}
 .tube b{display:block;font-size:.84rem;color:var(--ink)}
@@ -102,6 +104,12 @@ h1,h2,h3{font-family:var(--mincho);font-weight:700;color:var(--ink);margin:0;let
 .warn{color:var(--amber);font-weight:700}
 .add{font:inherit;font-size:.85rem;border:1px solid var(--amber);color:var(--amber);background:transparent;border-radius:999px;padding:4px 12px;margin-left:6px;cursor:pointer;min-height:32px}
 .foot{color:var(--sub);font-size:.82rem;line-height:1.7;margin-top:18px}
+.survey{padding-bottom:56px;margin-top:-28px}
+.survey__in{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+.survey h2{font-size:1.15rem;margin-bottom:4px}
+.survey p{margin:0;color:var(--sub);font-size:.92rem}
+.survey__btn{display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+.survey__btn:hover{color:var(--paper)}
 .mbar{display:none}
 @media (max-width:900px){
   .layout{grid-template-columns:minmax(0,1fr)}
@@ -154,6 +162,16 @@ h1,h2,h3{font-family:var(--mincho);font-weight:700;color:var(--ink);margin:0;let
   </aside>
 </main>
 
+<section class="wrap survey" aria-label="講義アンケート">
+  <div class="panel survey__in">
+    <div>
+      <h2>講義アンケート</h2>
+      <p>満足度、時間の長さ、質問、ほかにやってほしい講義、救急総合診療科へのメッセージをお聞きします。</p>
+    </div>
+    <a class="btn btn--main survey__btn" href="https://docs.google.com/forms/d/e/1FAIpQLSciAnpuqG5qb6zWRPpCrfGWKA3HdkIkIbuzH-pgt7j42KjNVw/viewform" target="_blank" rel="noopener">アンケートに答える</a>
+  </div>
+</section>
+
 <button class="mbar" id="mbar" type="button" aria-label="結果へ移動">
   <span>スピッツ<b id="mTube">0</b>本</span><span>採血量<b id="mVol">0</b>mL</span><span>穿刺<b id="mPunc">0</b>回</span>
 </button>
@@ -187,7 +205,7 @@ const G = [
   {tube:"bnp",   sub:"青・2mL", items:["BNP"]},
   {tube:"abo",   sub:"ピンク・3mL", items:["血液型・不規則抗体"]},
   {tube:"cross", sub:"ピンク・5mL", items:["クロス"]},
-  {tube:"b1",    sub:"専用スピッツ", items:["ビタミンB1"]},
+  {tube:"b1",    sub:"専用", items:["ビタミンB1"]},
   {tube:"bc",    sub:"ボトル 8〜10mL×4本", wide:1, items:["血液培養（2セット）"]}
 ];
 const ROUTINE = ["AST","ALT","LDH","CK","Bil","ALP","γ-GTP","BUN","Cre","CRP","Alb","TP","Na","K","Cl","WBC","PLT","Hb・Ht","血液ガス"];
